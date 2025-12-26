@@ -226,6 +226,9 @@ const PartsSection: React.FC<PartsSectionProps> = ({
 
 
   const renderPartList = () => {
+    // Only render first part for performance testing
+    const partsToRender = parts.length > 0 ? [parts[0]] : [];
+    
     return (
       <Collapse
         bordered={false}
@@ -233,7 +236,7 @@ const PartsSection: React.FC<PartsSectionProps> = ({
         className="bg-white/80 backdrop-blur-sm mb-6 rounded-xl shadow-md border border-white/50"
         activeKey={activeKey}
         onChange={(keys) => onCollapseChange(keys as string[])}
-        items={parts.map((part, index) => ({
+        items={partsToRender.map((part, index) => ({
           key: part.id,
           label: renderPartTitle(index, part),
           children: (
