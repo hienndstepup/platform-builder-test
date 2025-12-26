@@ -1,9 +1,10 @@
 'use client';
 
 import { BookOutlined, DeleteOutlined, PlusOutlined, ReloadOutlined, SearchOutlined } from '@ant-design/icons';
-import { Button, Card, Input, Modal, Select, Skeleton, Tag, Typography } from 'antd';
-import { useMemo, useState } from 'react';
-import mockup from '@/data/mockup';
+import { Button, Card, Input, Modal, Select, Skeleton, Tag, Typography, message } from 'antd';
+import { useEffect, useMemo, useState } from 'react';
+import ActivityApi from '@/api/activity';
+import ActivityDetail from '@/components/activity-detail/ActivityDetail';
 
 const { Title, Text } = Typography;
 
@@ -43,6 +44,7 @@ const DeleteActivityModal = ({ isOpen, onConfirm, onCancel, confirmLoading, acti
 };
 
 const LessonPage = () => {
+  const [lessonData, setLessonData] = useState<Activity[]>([]);
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
   const [activityToDelete, setActivityToDelete] = useState<{id: string, name: string} | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -50,6 +52,7 @@ const LessonPage = () => {
   const [loading, setLoading] = useState(false);
   const [creatingActivity, setCreatingActivity] = useState(false);
   const [deletingActivityId, setDeletingActivityId] = useState<string | null>(null);
+  const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
 
   const renderStatusBadge = (status: string) => {
     const normalized = (status || '').toLowerCase();
@@ -66,18 +69,38 @@ const LessonPage = () => {
     }
   }
 
+  // Fetch activities from API
+  const fetchActivities = async () => {
+    try {
+      setLoading(true);
+      const response = await ActivityApi.getListActivity();
+      if (response.data && Array.isArray(response.data)) {
+        setLessonData(response.data);
+      }
+    } catch (error: any) {
+      console.error('Error fetching activities:', error);
+      message.error('Failed to load activities');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchActivities();
+  }, []);
+
   // Filter activities based on search query
   const filteredLessonData = useMemo(() => {
     if (!searchQuery.trim()) {
       // Apply only status filter when no search query
-      return mockup.filter((lesson) => {
+      return lessonData.filter((lesson) => {
         if (statusFilter === 'all') return true;
         return (lesson.status || '').toLowerCase() === statusFilter;
       });
     }
 
     const query = searchQuery.toLowerCase().trim();
-    return mockup.filter((lesson) => {
+    return lessonData.filter((lesson) => {
       const nameMatch = lesson.name?.toLowerCase().includes(query);
       const idMatch = lesson.id?.toLowerCase().includes(query);
       const botIdMatch = lesson.botId?.toLowerCase().includes(query);
@@ -85,7 +108,7 @@ const LessonPage = () => {
       const matchesStatus = statusFilter === 'all' ? true : (lesson.status || '').toLowerCase() === statusFilter;
       return matchesSearch && matchesStatus;
     });
-  }, [searchQuery, statusFilter]);
+  }, [lessonData, searchQuery, statusFilter]);
 
   const handleDeleteClick = (activityId: string, activityName: string, event: React.MouseEvent) => {
     event.stopPropagation(); // Prevent triggering onSelect
@@ -93,15 +116,22 @@ const LessonPage = () => {
     setDeleteModalVisible(true);
   };
 
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = async () => {
     if (activityToDelete) {
-      setDeletingActivityId(activityToDelete.id);
-      // Simulate delete action
-      setTimeout(() => {
-        setDeletingActivityId(null);
+      try {
+        setDeletingActivityId(activityToDelete.id);
+        await ActivityApi.deleteActivity(activityToDelete.id);
+        message.success('Activity deleted successfully');
         setDeleteModalVisible(false);
         setActivityToDelete(null);
-      }, 1000);
+        // Refresh the list
+        await fetchActivities();
+      } catch (error: any) {
+        console.error('Error deleting activity:', error);
+        message.error('Failed to delete activity');
+      } finally {
+        setDeletingActivityId(null);
+      }
     }
   };
 
@@ -110,22 +140,53 @@ const LessonPage = () => {
     setActivityToDelete(null);
   };
 
-  const handleReload = () => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
+  const handleReload = async () => {
+    await fetchActivities();
   };
 
-  const handleAddActivity = () => {
-    setCreatingActivity(true);
-    setTimeout(() => {
+  const handleAddActivity = async () => {
+    try {
+      setCreatingActivity(true);
+      await ActivityApi.createActivity({
+        name: 'New Activity',
+        status: 'init',
+        template: {},
+        creative_concept: '',
+        learning_material: '',
+        parts: []
+      });
+      message.success('Activity created successfully');
+      await fetchActivities();
+    } catch (error: any) {
+      console.error('Error creating activity:', error);
+      message.error('Failed to create activity');
+    } finally {
       setCreatingActivity(false);
-    }, 1000);
+    }
   };
 
   const handleSelect = (activity: Activity) => {
-    console.log('Selected activity:', activity);
+    setSelectedActivity(activity);
+  };
+
+  const handleReturnToList = () => {
+    setSelectedActivity(null);
+    fetchActivities();
+  };
+
+  const handleSwitchToActivity = (activityId: string) => {
+    const activity = lessonData.find(a => a.id === activityId);
+    if (activity) {
+      setSelectedActivity(activity);
+    } else {
+      // If activity not in current list, fetch it
+      setSelectedActivity({
+        id: activityId,
+        name: 'Loading...',
+        botId: 'N/A',
+        status: 'init'
+      });
+    }
   };
 
   const renderHeader = () => {
@@ -155,7 +216,7 @@ const LessonPage = () => {
               fontWeight: 600,
               color: '#ffffff'
             }}>
-              {searchQuery ? `${filteredLessonData.length}/${mockup.length}` : mockup.length}
+              {searchQuery ? `${filteredLessonData.length}/${lessonData.length}` : lessonData.length}
             </Text>
           </div>
           {/* Search Bar */}
@@ -462,7 +523,7 @@ const LessonPage = () => {
         )}
 
         {/* No results found */}
-        {!loading && searchQuery && filteredLessonData.length === 0 && mockup.length > 0 && (
+        {!loading && searchQuery && filteredLessonData.length === 0 && lessonData.length > 0 && (
           <div className="col-span-full flex flex-col items-center justify-center py-12">
             <div
               className="flex items-center justify-center w-16 h-16 rounded-full mb-4"
@@ -484,6 +545,24 @@ const LessonPage = () => {
     )
   }
 
+  // If an activity is selected, show ActivityDetail
+  if (selectedActivity) {
+    return (
+      <ActivityDetail
+        activity={{
+          id: selectedActivity.id,
+          name: selectedActivity.name,
+          template: {},
+          creative_concept: '',
+          learning_material: ''
+        }}
+        returnToList={handleReturnToList}
+        switchToActivity={handleSwitchToActivity}
+      />
+    );
+  }
+
+  // Otherwise show the activity list
   return (
     <div
       className="p-6 rounded-2xl"

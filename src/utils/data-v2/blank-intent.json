@@ -1,0 +1,45 @@
+{
+  "name": "",
+  "type": "",
+  "description": "",
+  "max_retries": 1,
+  "buttons": "",
+  "loops": [
+      {
+          "loop_idx": 1,
+          "response": [
+              {
+                  "content": "",
+                  "mood": "",
+                  "show_on_screen": {
+                      "type": null,
+                      "describe": "",
+                      "old_describes": []
+                  },
+                  "sound_effect": "",
+                  "action": null,
+                  "pika_responses": [
+                    {
+                      "text": "",
+                      "mood": "",
+                      "servo": null,
+                      "servo_duration": 1000.0,
+                      "sound": null,
+                      "media": null,
+                      "voice_speed": 1.0,
+                      "language_response": "vi",
+                      "silence_threshold": null,
+                      "image_listening": null,
+                      "audio_listening": null,
+                      "pronunciation_checker_tool": null,
+                      "section": "Intent_Response",
+                      "intent": "",
+                      "loop": 1
+                    }
+                  ]
+              }
+          ]
+      }
+  ]
+}
+

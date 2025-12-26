@@ -1,0 +1,368 @@
+{
+  "rawColumns": [
+    {
+      "title": "Checkpoint Id",
+      "dataIndex": "col-checkpoint-index",
+      "key": "col-checkpoint-index",
+      "canAdd": true,
+      "canCopy": true,
+      "width": 150
+    },
+    {
+      "title": "Checkpoint Type",
+      "dataIndex": "col-checkpoint-type",
+      "key": "col-checkpoint-type",
+      "enum": [
+        "narrative",
+        "cta-voice",
+        "cta-button",
+        "cta-mood-check"
+      ],
+      "width": 75
+    },
+    {
+      "title": "Section",
+      "dataIndex": "col-section",
+      "key": "col-section",
+      "width": 100
+    },
+    {
+      "title": "Intent Id",
+      "dataIndex": "col-intent-index",
+      "key": "col-intent-index",
+      "canCopy": true,
+      "canAdd": true,
+      "width": 150
+    },
+    {
+      "title": "Intent",
+      "dataIndex": "col-intent-name",
+      "key": "col-intent-name",
+      "width": 150
+    },
+    {
+      "title": "Intent Type",
+      "dataIndex": "col-intent-type",
+      "key": "col-intent-type",
+      "enum": [
+        "true",
+        "false",
+        "else"
+      ],
+      "width": 150
+    },
+    {
+      "title": "Intent Description",
+      "dataIndex": "col-intent-description",
+      "key": "col-intent-description",
+      "width": 150
+    },
+    {
+      "title": "Trigger",
+      "dataIndex": "col-intent-trigger",
+      "key": "col-intent-trigger",
+      "canClear": true,
+      "childFields": [
+        {
+          "name": "robot_type_id",
+          "isNumber": true
+        },
+        {
+          "name": "robot_type",
+          "enum": [
+            "Workflow",
+            "Agent",
+            ""
+          ]
+        }
+      ],
+      "width": 150
+    },
+    {
+      "title": "Score",
+      "dataIndex": "col-intent-score",
+      "key": "col-intent-score",
+      "width": 150
+    },
+    {
+      "title": "Navigation Type",
+      "dataIndex": "col-intent-nav-type",
+      "key": "col-intent-nav-type",
+      "enum": [
+        "AGENT_TALK",
+        "AGENT_CHANGE_ACTIVITY",
+        "AGENT_CHANGE_LESSON",
+        "SLEEP",
+        "AGENT_CHANGE_MOOD",
+        "NEXT_LESSON"
+      ],
+      "width": 150
+    },
+    {
+      "title": "Button",
+      "dataIndex": "col-button",
+      "key": "col-button",
+      "enum": [
+        "BUTTON_LEFT",
+        "BUTTON_RIGHT",
+        "BUTTON_CENTER"
+      ],
+      "multiple": true,
+      "width": 150
+    },
+    {
+      "title": "Loop",
+      "dataIndex": "col-loop",
+      "key": "col-loop",
+      "canAdd": true,
+      "canCopy": true,
+      "width": 150
+    },
+    {
+      "title": "Sequence",
+      "dataIndex": "col-sequence",
+      "key": "col-sequence",
+      "canCopy": true,
+      "canAdd": true,
+      "width": 150
+    },
+    {
+      "title": "Pika Responses Index",
+      "dataIndex": "col-pika-responses-index",
+      "key": "col-pika-responses-index",
+      "canAdd": true,
+      "canCopy": true,
+      "width": 150
+    },
+    {
+      "title": "Text",
+      "dataIndex": "col-text-vietnamese",
+      "key": "col-text-vietnamese",
+      "width": 250
+    },
+    {
+      "title": "Mood",
+      "dataIndex": "col-mood",
+      "key": "col-mood",
+      "uniqueEnum": "moods",
+      "canClear": true,
+      "showPreview": true,
+      "width": 200
+    },
+    {
+      "title": "Image",
+      "dataIndex": "col-image",
+      "key": "col-image",
+      "showSize": true,
+      "showPreview": true,
+      "canClear": true,
+      "width": 250
+    },
+    {
+      "title": "Audio",
+      "dataIndex": "col-audio",
+      "key": "col-audio",
+      "showAudio": true,
+      "canClear": true,
+      "width": 350
+    },
+    {
+      "title": "Voice Speed",
+      "dataIndex": "col-voice-speed",
+      "key": "col-voice-speed",
+      "width": 50
+    },
+    {
+      "title": "Servo Name",
+      "dataIndex": "col-servo",
+      "key": "col-servo",
+      "uniqueEnum": "servos",
+      "canClear": true,
+      "showPreview": true,
+      "width": 200
+    },
+    {
+      "title": "Servo Duration",
+      "dataIndex": "col-servo-duration",
+      "key": "col-servo-duration",
+      "width": 100
+    },
+    {
+      "title": "Image Listening",
+      "dataIndex": "col-image-listening",
+      "key": "col-image-listening",
+      "showSize": true,
+      "showPreview": true,
+      "canClear": true,
+      "width": 150
+    },
+    {
+      "title": "Audio Listening",
+      "dataIndex": "col-audio-listening",
+      "key": "col-audio-listening",
+      "showAudio": true,
+      "canClear": true,
+      "width": 350
+    },
+    {
+      "title": "Language Predict",
+      "dataIndex": "col-language-response",
+      "key": "col-language-response",
+      "enum": [
+        "vi",
+        "en"
+      ],
+      "width": 50
+    },
+    {
+      "title": "Silence Threshold",
+      "dataIndex": "col-silence-threshold",
+      "key": "col-silence-threshold",
+      "width": 50
+    },
+    {
+      "title": "Pronunciation Checker Tool",
+      "dataIndex": "col-pronunciation-checker-tool",
+      "key": "col-pronunciation-checker-tool",
+      "width": 150
+    },
+    {
+      "title": "Grammar Checker Tool",
+      "dataIndex": "col-grammar-checker-tool",
+      "key": "col-grammar-checker-tool",
+      "canClear": true,
+      "childFields": [
+        {
+          "name": "robot_type",
+          "fixed": "Workflow"
+        },
+        {
+          "name": "robot_type_id",
+          "fixed": 31
+        },
+        {
+          "name": "question"
+        },
+        {
+          "name": "transitional_sentence"
+        }
+      ],
+      "width": 150
+    }
+  ],
+  "mappingRules": [
+    {
+      "rawColumn": "checkpointsIndex",
+      "targetColumn": "col-checkpoint-index"
+    },
+    {
+      "rawColumn": "checkpoints.type",
+      "targetColumn": "col-checkpoint-type"
+    },
+    {
+      "rawColumn": "section",
+      "targetColumn": "col-section"
+    },
+    {
+      "rawColumn": "intentsIndex",
+      "targetColumn": "col-intent-index"
+    },
+    {
+      "rawColumn": "intents.name",
+      "targetColumn": "col-intent-name"
+    },
+    {
+      "rawColumn": "intents.type",
+      "targetColumn": "col-intent-type"
+    },
+    {
+      "rawColumn": "intents.description",
+      "targetColumn": "col-intent-description"
+    },
+    {
+      "rawColumn": "intents.trigger",
+      "targetColumn": "col-intent-trigger"
+    },
+    {
+      "rawColumn": "intents.score",
+      "targetColumn": "col-intent-score"
+    },
+    {
+      "rawColumn": "checkpoints.nav_type",
+      "targetColumn": "col-intent-nav-type"
+    },
+    {
+      "rawColumn": "intents.nav_type",
+      "targetColumn": "col-intent-nav-type"
+    },
+    {
+      "rawColumn": "intents.buttons",
+      "targetColumn": "col-button"
+    },
+    {
+      "rawColumn": "loopsIndex",
+      "targetColumn": "col-loop"
+    },
+    {
+      "rawColumn": "responseIndex",
+      "targetColumn": "col-sequence"
+    },
+    {
+      "rawColumn": "pika_responsesIndex",
+      "targetColumn": "col-pika-responses-index"
+    },
+    {
+      "rawColumn": "pika_responses.text",
+      "targetColumn": "col-text-vietnamese"
+    },
+    {
+      "rawColumn": "pika_responses.mood",
+      "targetColumn": "col-mood"
+    },
+    {
+      "rawColumn": "pika_responses.media",
+      "targetColumn": "col-image"
+    },
+    {
+      "rawColumn": "pika_responses.sound",
+      "targetColumn": "col-audio"
+    },
+    {
+      "rawColumn": "pika_responses.voice_speed",
+      "targetColumn": "col-voice-speed"
+    },
+    {
+      "rawColumn": "pika_responses.servo",
+      "targetColumn": "col-servo"
+    },
+    {
+      "rawColumn": "pika_responses.servo_duration",
+      "targetColumn": "col-servo-duration"
+    },
+    {
+      "rawColumn": "pika_responses.image_listening",
+      "targetColumn": "col-image-listening"
+    },
+    {
+      "rawColumn": "pika_responses.audio_listening",
+      "targetColumn": "col-audio-listening"
+    },
+    {
+      "rawColumn": "pika_responses.language_response",
+      "targetColumn": "col-language-response"
+    },
+    {
+      "rawColumn": "pika_responses.silence_threshold",
+      "targetColumn": "col-silence-threshold"
+    },
+    {
+      "rawColumn": "pika_responses.pronunciation_checker_tool",
+      "targetColumn": "col-pronunciation-checker-tool"
+    },
+    {
+      "rawColumn": "pika_responses.grammar_checker_tool",
+      "targetColumn": "col-grammar-checker-tool"
+    }
+  ]
+}
+

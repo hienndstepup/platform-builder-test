@@ -1,0 +1,181 @@
+{
+  "rawColumns": [
+    {
+      "title": "Checkpoint Id",
+      "dataIndex": "col-checkpoint-index",
+      "key": "col-checkpoint-index",
+      "canAdd": true,
+      "width": 125
+    },
+    {
+      "title": "Checkpoint Type",
+      "dataIndex": "col-checkpoint-type",
+      "key": "col-checkpoint-type",
+      "enum": ["narrative", "cta-voice", "cta-button", "cta-mood-check"],
+      "width": 75
+    },
+    {
+      "title": "Section",
+      "dataIndex": "col-section",
+      "key": "col-section",
+      "width": 100
+    },
+    {
+      "title": "Intent Id",
+      "dataIndex": "col-intent-index",
+      "key": "col-intent-index",
+      "canAdd": true,
+      "width": 125
+    },
+    {
+      "title": "Intent",
+      "dataIndex": "col-intent-name",
+      "key": "col-intent-name",
+      "width": 150
+    },
+    {
+      "title": "Intent Type",
+      "dataIndex": "col-intent-type",
+      "key": "col-intent-type",
+      "enum": ["true", "false", "else"],
+      "width": 150
+    },
+    {
+      "title": "Intent Description",
+      "dataIndex": "col-intent-description",
+      "key": "col-intent-description",
+      "width": 150
+    },
+    {
+      "title": "Button",
+      "dataIndex": "col-button",
+      "key": "col-button",
+      "enum": ["BUTTON_LEFT", "BUTTON_RIGHT", "BUTTON_CENTER"],
+      "multiple": true,
+      "width": 150
+    },
+    {
+      "title": "Loop",
+      "dataIndex": "col-loop",
+      "key": "col-loop",
+      "canAdd": true,
+      "width": 125
+    },
+    {
+      "title": "Sequence",
+      "dataIndex": "col-sequence",
+      "key": "col-sequence",
+      "canAdd": true,
+      "width": 125
+    },
+    {
+      "title": "Text",
+      "dataIndex": "col-content",
+      "key": "col-content",
+      "width": 250
+    },
+    {
+      "title": "Mood",
+      "dataIndex": "col-mood",
+      "key": "col-mood",
+      "width": 150
+    },
+    {
+      "title": "Image",
+      "dataIndex": "col-show-on-screen-describe",
+      "key": "col-show-on-screen-describe",
+      "width": 250
+    },
+    {
+      "title": "Audio",
+      "dataIndex": "col-sound-effect",
+      "key": "col-sound-effect",
+      "width": 150
+    },
+    {
+      "title": "Servo Name",
+      "dataIndex": "col-action",
+      "key": "col-action",
+      "width": 150
+    }
+  ],
+  "mappingRules": [
+    {
+      "rawColumn": "checkpointsIndex",
+      "targetColumn": "col-checkpoint-index"
+    },
+    {
+      "rawColumn": "checkpoints.type",
+      "targetColumn": "col-checkpoint-type"
+    },
+    {
+      "rawColumn": "section",
+      "targetColumn": "col-section"
+    },
+    {
+      "rawColumn": "intentsIndex",
+      "targetColumn": "col-intent-index"
+    },
+    {
+      "rawColumn": "intents.name",
+      "targetColumn": "col-intent-name"
+    },
+    {
+      "rawColumn": "intents.type",
+      "targetColumn": "col-intent-type"
+    },
+    {
+      "rawColumn": "intents.description",
+      "targetColumn": "col-intent-description"
+    },
+    {
+      "rawColumn": "intents.buttons",
+      "targetColumn": "col-button"
+    },
+    {
+      "rawColumn": "loopsIndex",
+      "targetColumn": "col-loop"
+    },
+    {
+      "rawColumn": "responseIndex",
+      "targetColumn": "col-sequence"
+    },
+    {
+      "rawColumn": "question.content",
+      "targetColumn": "col-content"
+    },
+    {
+      "rawColumn": "response.content",
+      "targetColumn": "col-content"
+    },
+    {
+      "rawColumn": "question.mood",
+      "targetColumn": "col-mood"
+    },
+    {
+      "rawColumn": "response.mood",
+      "targetColumn": "col-mood"
+    },
+    {
+      "rawColumn": "question.sound_effect",
+      "targetColumn": "col-sound-effect"
+    },
+    {
+      "rawColumn": "response.sound_effect",
+      "targetColumn": "col-sound-effect"
+    },
+    {
+      "rawColumn": "question.action",
+      "targetColumn": "col-action"
+    },
+    {
+      "rawColumn": "response.action",
+      "targetColumn": "col-action"
+    },
+    {
+      "rawColumn": "show_on_screen.describe",
+      "targetColumn": "col-show-on-screen-describe"
+    }
+  ]
+}
+

@@ -1,0 +1,60 @@
+{
+  "rawColumns": [
+    {
+      "title": "Checkpoint Id",
+      "dataIndex": "col-checkpoint-index",
+      "key": "col-checkpoint-index",
+      "canAdd": true,
+      "width": 125
+    },
+    {
+      "title": "Pattern",
+      "dataIndex": "col-checkpoint-pattern",
+      "key": "col-checkpoint-pattern",
+      "uniqueEnum": "patterns",
+      "width": 125
+    },
+    {
+      "title": "Correct Answer",
+      "dataIndex": "col-checkpoint-user-true-response",
+      "key": "col-checkpoint-user-true-response",
+      "width": 125
+    },
+    {
+      "title": "Evaluation Type",
+      "dataIndex": "col-checkpoint-evaluation-type",
+      "key": "col-checkpoint-evaluation-type",
+      "enum": ["EMOTION_RATE", "SENTENCE_COMPLETION"],
+      "width": 125
+    },
+    {
+      "title": "Full PRD",
+      "dataIndex": "col-checkpoint-content",
+      "key": "col-checkpoint-content",
+      "width": 525
+    }
+  ],
+  "mappingRules": [
+    {
+      "rawColumn": "checkpointsIndex",
+      "targetColumn": "col-checkpoint-index"
+    },
+    {
+      "rawColumn": "checkpoints.pattern",
+      "targetColumn": "col-checkpoint-pattern"
+    },
+    {
+      "rawColumn": "checkpoints.user_true_response",
+      "targetColumn": "col-checkpoint-user-true-response"
+    },
+    {
+      "rawColumn": "checkpoints.evaluation_type",
+      "targetColumn": "col-checkpoint-evaluation-type"
+    },
+    {
+      "rawColumn": "checkpoints.content",
+      "targetColumn": "col-checkpoint-content"
+    }
+  ]
+}
+
