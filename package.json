@@ -8,6 +8,10 @@
     "start": "next start"
   },
   "dependencies": {
+    "@ant-design/icons": "^6.0.2",
+    "@ant-design/nextjs-registry": "^1.1.0",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
+    "antd": "^5.27.3",
     "next": "16.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3"
